@@ -52,8 +52,8 @@ class CausalSelfAttention(nn.Module):
 
     def build_mask(self, seq_len, attention_mask=None):
         """Combine the causal mask with an optional padding mask. True = may attend."""
-        mask = self.causal_mask[:seq_len, :seq_len]          # (seq_len, seq_len)
-        mask = mask.view(1, 1, seq_len, seq_len)             # broadcast over batch and heads
+        # (seq_len, seq_len) -> (1, 1, seq_len, seq_len) to broadcast over batch and heads
+        mask = self.causal_mask[:seq_len, :seq_len][None, None]
         if attention_mask is not None:
             # attention_mask: (batch_size, seq_len), 1 = real token, 0 = <pad>.
             # A padded position must never be used as a *key*.
