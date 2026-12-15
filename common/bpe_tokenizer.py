@@ -69,8 +69,12 @@ class ByteLevelBPETokenizer:
     # ------------------------------------------------------------------ training
     def train(self, text, vocab_size, verbose=True):
         assert vocab_size > 257, "need room for 256 bytes + <|endoftext|>"
-        # Unique chunks weighted by frequency (much faster than walking over the raw text)
-        chunk_freqs = Counter(GPT2_SPLIT_PATTERN.findall(text))
+        # Unique chunks weighted by frequency (much faster than walking over the raw text).
+        # "<|endoftext|>" separators are removed first: they become one special token, and
+        # learning merges for their characters would waste vocabulary.
+        chunk_freqs = Counter(
+            chunk for part in text.split(END_OF_TEXT) for chunk in GPT2_SPLIT_PATTERN.findall(part)
+        )
         chunks = [list(c.encode("utf-8")) for c in chunk_freqs]
         freqs = list(chunk_freqs.values())
 
