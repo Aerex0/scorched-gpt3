@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Data, checkpoints and training outputs (regenerate them locally)
+data/
+runs/
+*.pt
+*.pth
+*.png
